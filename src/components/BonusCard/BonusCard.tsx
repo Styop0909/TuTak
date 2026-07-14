@@ -1,91 +1,133 @@
 import React from 'react';
+
 import {
   View,
   Text,
   StyleSheet,
-  TouchableOpacity,
 } from 'react-native';
 
-import { LinearGradient } from 'expo-linear-gradient';
+import { BlurView } from 'expo-blur';
 
 import {
   colors,
   spacing,
   radius,
-  typography,
-  shadows,
 } from '../../theme';
 
 
+
 interface BonusCardProps {
-  title: string;
-  value: string;
-  description?: string;
-  icon?: React.ReactNode;
-  onPress?: () => void;
+
+  value:string;
+
+  icon?:React.ReactNode;
+
 }
 
 
-const BonusCard: React.FC<BonusCardProps> = ({
-  title,
+
+const BonusCard = ({
   value,
-  description,
   icon,
-  onPress,
-}) => {
-
-  return (
-    <TouchableOpacity
-      activeOpacity={0.85}
-      onPress={onPress}
-      style={styles.wrapper}
-    >
-
-      <LinearGradient
-        colors={[
-          colors.primaryGradientStart,
-          colors.primaryGradientEnd,
-        ]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.gradient}
-      >
-
-        <View style={styles.glass}>
-
-          <View style={styles.header}>
-
-            {icon && (
-              <View style={styles.icon}>
-                {icon}
-              </View>
-            )}
-
-            <Text style={styles.title}>
-              {title}
-            </Text>
-
-          </View>
+}:BonusCardProps)=>{
 
 
-          <Text style={styles.value}>
-            {value}
-          </Text>
+return (
+
+<View style={styles.wrapper}>
 
 
-          {description && (
-            <Text style={styles.description}>
-              {description}
-            </Text>
-          )}
+<BlurView
+
+intensity={40}
+
+tint="dark"
+
+style={styles.card}
+
+>
 
 
-        </View>
+<View style={styles.header}>
 
-      </LinearGradient>
 
-    </TouchableOpacity>
-  );
+<View style={styles.iconBox}>
+
+{icon}
+
+</View>
+
+
+<Text style={styles.title}>
+TOTAL BONUS BALANCE
+</Text>
+
+
+</View>
+
+
+
+
+<Text style={styles.value}>
+{value}
+</Text>
+
+
+
+
+<View style={styles.stats}>
+
+
+<View style={styles.statItem}>
+
+
+<Text style={styles.percent}>
+2%
+</Text>
+
+
+<Text style={styles.label}>
+Immediate
+</Text>
+
+
+</View>
+
+
+
+<View style={styles.divider}/>
+
+
+
+<View style={styles.statItem}>
+
+
+<Text style={styles.percent}>
+3%
+</Text>
+
+
+<Text style={styles.label}>
+Frozen (6 months)
+</Text>
+
+
+</View>
+
+
+
+</View>
+
+
+
+</BlurView>
+
+
+</View>
+
+);
+
+
 };
 
 
@@ -95,76 +137,201 @@ export default BonusCard;
 
 const styles = StyleSheet.create({
 
-  wrapper:{
-    marginVertical: spacing.md,
-    borderRadius: radius.xl,
 
-    ...shadows.medium,
-  },
+wrapper:{
 
 
-  gradient:{
-    borderRadius: radius.xl,
-    padding: 1,
-  },
+borderRadius:radius.xl,
 
 
-  glass:{
-    backgroundColor: colors.card,
-    borderRadius: radius.xl,
-
-    padding: spacing.lg,
-
-    minHeight:150,
-
-    justifyContent:'space-between',
-  },
+overflow:'hidden',
 
 
-  header:{
-    flexDirection:'row',
-    alignItems:'center',
-  },
+marginTop:spacing.md,
 
 
-  icon:{
-    width:45,
-    height:45,
-
-    borderRadius:radius.md,
-
-    alignItems:'center',
-    justifyContent:'center',
-
-    backgroundColor:'rgba(255,255,255,0.08)',
-
-    marginRight:spacing.md,
-  },
+},
 
 
-  title:{
-    ...typography.subtitle,
 
-    color:colors.textPrimary,
-  },
+card:{
+  padding:spacing.lg,
+
+  backgroundColor:'rgba(20,20,35,0.75)',
+
+  borderRadius:radius.xl,
+
+  borderWidth:1,
+
+  borderColor:'rgba(123,166,255,0.18)',
+
+  shadowColor:'#5B8CFF',
+
+  shadowOpacity:0.25,
+
+  shadowRadius:25,
+
+  elevation:10,
+},
 
 
-  value:{
-    marginTop:spacing.lg,
-
-    fontSize:32,
-    fontWeight:'700',
-
-    color:colors.textPrimary,
-  },
 
 
-  description:{
-    marginTop:spacing.sm,
+header:{
 
-    ...typography.body,
 
-    color:colors.textSecondary,
-  },
+flexDirection:'row',
+
+
+alignItems:'center',
+
+
+},
+
+
+
+
+iconBox:{
+
+  width:44,
+  height:44,
+
+  borderRadius:22,
+
+  backgroundColor:'rgba(91,140,255,0.18)',
+
+  borderWidth:1,
+
+  borderColor:'rgba(123,166,255,0.35)',
+
+  alignItems:'center',
+
+  justifyContent:'center',
+
+  marginRight:spacing.md,
+
+},
+
+
+
+
+title:{
+
+fontSize:13,
+
+fontWeight:'700',
+
+letterSpacing:1.2,
+
+color:'#A8BFFF',
+
+},
+
+
+
+
+value:{
+
+
+marginTop:spacing.lg,
+
+
+fontSize:44,
+
+
+fontWeight:'800',
+
+
+letterSpacing:-1.5,
+
+
+color:colors.text.primary,
+
+
+},
+
+
+
+
+stats:{
+
+
+marginTop:spacing.lg,
+
+
+flexDirection:'row',
+
+
+alignItems:'center',
+
+
+},
+
+
+
+
+statItem:{
+
+
+flex:1,
+
+
+},
+
+
+
+
+percent:{
+
+
+fontSize:20,
+
+
+fontWeight:'700',
+
+
+color:colors.text.primary,
+
+
+},
+
+
+
+
+label:{
+
+
+marginTop:4,
+
+
+fontSize:13,
+
+
+color:colors.text.secondary,
+
+
+},
+
+
+
+
+divider:{
+
+
+height:35,
+
+
+width:1,
+
+
+backgroundColor:'rgba(255,255,255,0.15)',
+
+
+marginHorizontal:spacing.md,
+
+
+},
+
+
 
 });

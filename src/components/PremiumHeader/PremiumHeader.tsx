@@ -5,268 +5,296 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  ViewStyle,
 } from 'react-native';
 
 import { BlurView } from 'expo-blur';
 
 import {
+  LinearGradient,
+} from 'expo-linear-gradient';
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import {
   colors,
-  radius,
   spacing,
+  radius,
 } from '../../theme';
 
-
-
-interface PremiumHeaderProps {
-
-  title: string;
-
-  subtitle?: string;
-
-  leftIcon?: React.ReactNode;
-
-  rightIcon?: React.ReactNode;
-
-  onRightPress?: () => void;
-
-  style?: ViewStyle;
-
-}
+import SvgIcon from '../../assets/icons/SvgIcon';
 
 
 
-export default function PremiumHeader({
+const PremiumHeader = () => {
 
-  title,
 
-  subtitle,
-
-  leftIcon,
-
-  rightIcon,
-
-  onRightPress,
-
-  style,
-
-}: PremiumHeaderProps) {
+  const insets = useSafeAreaInsets();
 
 
   return (
 
-    <BlurView
-
-      intensity={40}
-
-      tint="dark"
-
+    <View
       style={[
-        styles.container,
-        style,
+        styles.wrapper,
+        {
+          paddingTop: insets.top + 10,
+        }
       ]}
-
     >
 
 
-      <View style={styles.content}>
+      <BlurView
 
+        intensity={70}
 
-        {
-          leftIcon && (
+        tint="dark"
 
-            <View style={styles.left}>
-              {leftIcon}
-            </View>
+        style={styles.container}
 
-          )
-        }
+      >
 
 
 
-        <View style={styles.center}>
+        <View style={styles.left}>
 
 
-          <Text style={styles.title}>
-            {title}
-          </Text>
+          <LinearGradient
+
+            colors={[
+              colors.gradient.start,
+              colors.gradient.end,
+            ]}
+
+            style={styles.avatar}
+
+          >
+
+
+            <SvgIcon
+
+              name="user"
+
+              size={24}
+
+              color="#FFFFFF"
+
+            />
+
+
+          </LinearGradient>
 
 
 
-          {
-            subtitle && (
+          <View>
 
-              <Text style={styles.subtitle}>
-                {subtitle}
-              </Text>
 
-            )
-          }
+            <Text style={styles.title}>
+
+              Hello, Styop
+
+            </Text>
+
+
+
+            <Text style={styles.subtitle}>
+
+              Welcome back to TuTak
+
+            </Text>
+
+
+          </View>
 
 
         </View>
 
 
 
-        {
-          rightIcon && (
 
-            <TouchableOpacity
+        <TouchableOpacity
 
-              onPress={onRightPress}
+          activeOpacity={0.8}
 
-              style={styles.right}
+          style={styles.iconButton}
 
-            >
-
-              {rightIcon}
-
-            </TouchableOpacity>
-
-          )
-        }
+        >
 
 
+          <SvgIcon
 
-      </View>
+            name="bell"
+
+            size={22}
+
+            color="#FFFFFF"
+
+          />
 
 
-    </BlurView>
+        </TouchableOpacity>
+
+
+
+      </BlurView>
+
+
+    </View>
+
 
   );
-}
+
+};
+
+
+
+export default PremiumHeader;
 
 
 
 const styles = StyleSheet.create({
 
 
-  container: {
+wrapper:{
+  width:'100%',
+},
+container:{
 
-    backgroundColor:
-      colors.glass.background,
+  width:'100%',
 
+  height:82,
 
-    borderBottomWidth: 1,
+  borderRadius:radius.xl,
 
-    borderColor:
-      colors.glass.border,
+  overflow:'hidden',
 
+  backgroundColor:'rgba(20,20,26,0.75)',
 
-    overflow: 'hidden',
+  borderWidth:1,
 
-  },
+  borderColor:'rgba(255,255,255,0.08)',
 
 
+  flexDirection:'row',
 
-  content: {
+  alignItems:'center',
 
-    flexDirection: 'row',
+  justifyContent:'space-between',
 
-    alignItems: 'center',
 
-    justifyContent: 'space-between',
+  paddingHorizontal:20,
 
+},
 
-    paddingHorizontal:
-      spacing.lg,
 
 
-    paddingVertical:
-      spacing.md,
 
-  },
+left:{
 
 
+  flexDirection:'row',
 
-  left: {
 
-    width: 40,
+  alignItems:'center',
 
-    height: 40,
 
+},
 
-    borderRadius:
-      radius.full,
 
 
-    alignItems: 'center',
 
-    justifyContent: 'center',
+avatar:{
 
-  },
 
+  width:52,
 
 
-  center: {
+  height:52,
 
-    flex: 1,
 
-    marginLeft:
-      spacing.md,
+  borderRadius:26,
 
-  },
 
+  alignItems:'center',
 
 
-  title: {
+  justifyContent:'center',
 
-    color:
-      colors.text.primary,
 
+  marginRight:14,
 
-    fontSize:
-      22,
 
+},
 
-    fontWeight:
-      '700',
 
 
-    letterSpacing:
-      -0.5,
 
-  },
+title:{
 
 
+  color:colors.text.primary,
 
-  subtitle: {
 
-    color:
-      colors.text.secondary,
+  fontSize:21,
 
 
-    fontSize:
-      14,
+  fontWeight:'700',
 
 
-    marginTop:
-      spacing.xs,
+  letterSpacing:-0.4,
 
-  },
 
+},
 
 
-  right: {
 
-    width: 40,
 
-    height: 40,
+subtitle:{
 
 
-    borderRadius:
-      radius.md,
+  marginTop:4,
 
 
-    alignItems: 'center',
+  color:colors.text.secondary,
 
-    justifyContent: 'center',
 
+  fontSize:13,
 
-    backgroundColor:
-      colors.glass.light,
 
-  },
+},
+
+
+
+
+iconButton:{
+
+
+  width:46,
+
+
+  height:46,
+
+
+  borderRadius:23,
+
+
+  backgroundColor:'rgba(255,255,255,0.08)',
+
+
+  alignItems:'center',
+
+
+  justifyContent:'center',
+
+
+
+  borderWidth:1,
+
+
+  borderColor:'rgba(255,255,255,0.08)',
+
+
+},
+
 
 
 });

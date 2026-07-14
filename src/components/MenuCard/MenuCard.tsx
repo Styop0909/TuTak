@@ -1,4 +1,5 @@
 import React from 'react';
+
 import {
   View,
   Text,
@@ -10,66 +11,132 @@ import {
   colors,
   spacing,
   radius,
-  typography,
-  shadows,
 } from '../../theme';
+
+import SvgIcon from '../../assets/icons/SvgIcon';
+
 
 
 interface MenuCardProps {
-  title: string;
-  description?: string;
-  icon?: React.ReactNode;
-  onPress?: () => void;
+
+  title:string;
+
+  description?:string;
+
+  icon?:
+  | 'zap'
+  | 'map'
+  | 'cart';
+
+  onPress?:()=>void;
+
 }
 
 
-const MenuCard: React.FC<MenuCardProps> = ({
+
+
+const MenuCard = ({
   title,
   description,
-  icon,
+  icon='zap',
   onPress,
-}) => {
-
-  return (
-
-    <TouchableOpacity
-      activeOpacity={0.85}
-      onPress={onPress}
-      style={styles.container}
-    >
-
-      <View style={styles.card}>
+}:MenuCardProps)=>{
 
 
-        <View style={styles.iconWrapper}>
-          {icon}
-        </View>
+return (
 
 
-        <View style={styles.content}>
+<TouchableOpacity
 
-          <Text style={styles.title}>
-            {title}
-          </Text>
+activeOpacity={0.85}
 
+onPress={onPress}
 
-          {description && (
+style={styles.wrapper}
 
-            <Text style={styles.description}>
-              {description}
-            </Text>
-
-          )}
-
-        </View>
+>
 
 
-      </View>
+<View style={styles.card}>
 
-    </TouchableOpacity>
 
-  );
+<View style={styles.iconBox}>
+
+
+<SvgIcon
+
+name={icon}
+
+size={24}
+
+color="#7BA6FF"
+
+/>
+
+
+</View>
+
+
+
+
+<View style={styles.content}>
+
+
+<Text style={styles.title}>
+
+{title}
+
+</Text>
+
+
+
+{
+description && (
+
+<Text style={styles.description}>
+
+{description}
+
+</Text>
+
+)
+
+}
+
+
+</View>
+
+
+
+
+<View style={styles.arrow}>
+
+
+<SvgIcon
+
+name="arrow"
+
+size={18}
+
+color="#8E8E93"
+
+/>
+
+
+</View>
+
+
+
+</View>
+
+
+</TouchableOpacity>
+
+
+);
+
 };
+
 
 
 export default MenuCard;
@@ -78,70 +145,140 @@ export default MenuCard;
 
 const styles = StyleSheet.create({
 
-  container:{
-    marginBottom:spacing.md,
-  },
+
+wrapper:{
+
+marginBottom:spacing.md,
+
+},
 
 
-  card:{
 
-    flexDirection:'row',
-    alignItems:'center',
-
-    backgroundColor:colors.card,
-
-    borderRadius:radius.lg,
-
-    borderWidth:1,
-    borderColor:'rgba(255,255,255,0.08)',
-
-    padding:spacing.lg,
-
-    ...shadows.light,
-
-  },
+card:{
 
 
-  iconWrapper:{
-
-    width:55,
-    height:55,
-
-    borderRadius:radius.md,
-
-    justifyContent:'center',
-    alignItems:'center',
-
-    backgroundColor:'rgba(91,140,255,0.15)',
-
-    marginRight:spacing.md,
-
-  },
+height:90,
 
 
-  content:{
-    flex:1,
-  },
+flexDirection:'row',
 
 
-  title:{
-
-    ...typography.subtitle,
-
-    color:colors.textPrimary,
-
-  },
+alignItems:'center',
 
 
-  description:{
+paddingHorizontal:spacing.lg,
 
-    marginTop:spacing.xs,
 
-    ...typography.bodySmall,
+backgroundColor:'rgba(20,20,30,0.75)',
 
-    color:colors.textSecondary,
 
-  },
+borderRadius:radius.xl,
+
+
+borderWidth:1,
+
+
+borderColor:'rgba(123,166,255,0.12)',
+
+
+shadowColor:'#5B8CFF',
+
+shadowOpacity:0.15,
+
+shadowRadius:20,
+
+elevation:8,
+
+
+},
+
+
+
+iconBox:{
+
+
+width:52,
+
+height:52,
+
+
+borderRadius:18,
+
+
+backgroundColor:'rgba(91,140,255,0.14)',
+
+
+borderWidth:1,
+
+
+borderColor:'rgba(123,166,255,0.25)',
+
+
+alignItems:'center',
+
+
+justifyContent:'center',
+
+
+},
+
+
+
+
+content:{
+
+
+flex:1,
+
+
+marginLeft:spacing.md,
+
+
+},
+
+
+
+title:{
+
+
+fontSize:16,
+
+
+fontWeight:'700',
+
+
+color:colors.text.primary,
+
+
+},
+
+
+
+description:{
+
+
+marginTop:5,
+
+
+fontSize:13,
+
+
+color:colors.text.secondary,
+
+
+},
+
+
+
+
+arrow:{
+
+
+opacity:0.8,
+
+
+},
+
 
 
 });

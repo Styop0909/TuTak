@@ -4,88 +4,129 @@ import {
   View,
   Text,
   StyleSheet,
+  TouchableOpacity,
 } from 'react-native';
+
 
 import {
   colors,
   spacing,
   radius,
-  typography,
-  shadows,
 } from '../../theme';
+
+
+import SvgIcon from '../../assets/icons/SvgIcon';
+
 
 
 interface StatCardProps {
 
-  title: string;
+  title:string;
 
-  value: string | number;
+  value:string;
 
-  subtitle?: string;
+  subtitle?:string;
 
-  icon?: React.ReactNode;
+  icon?:
+  | 'chart'
+  | 'zap'
+  | 'gift'
+  | 'map';
+
+  onPress?:()=>void;
 
 }
 
 
-const StatCard: React.FC<StatCardProps> = ({
+
+const StatCard = ({
   title,
   value,
   subtitle,
-  icon,
-}) => {
+  icon='chart',
+  onPress,
+
+}:StatCardProps)=>{
 
 
-  return (
-
-    <View style={styles.card}>
+return (
 
 
-      <View style={styles.top}>
+<TouchableOpacity
+
+activeOpacity={0.85}
+
+onPress={onPress}
+
+style={styles.wrapper}
+
+>
 
 
-        {
-          icon && (
-
-            <View style={styles.icon}>
-              {icon}
-            </View>
-
-          )
-        }
+<View style={styles.card}>
 
 
-        <Text style={styles.title}>
-          {title}
-        </Text>
+<View style={styles.iconBox}>
 
 
-      </View>
+<SvgIcon
+
+name={icon}
+
+size={22}
+
+color="#7BA6FF"
+
+/>
 
 
-
-      <Text style={styles.value}>
-        {value}
-      </Text>
+</View>
 
 
 
-      {
-        subtitle && (
 
-          <Text style={styles.subtitle}>
-            {subtitle}
-          </Text>
+<Text style={styles.value}>
 
-        )
-      }
+{value}
+
+</Text>
 
 
-    </View>
 
-  );
+
+<Text style={styles.title}>
+
+{title}
+
+</Text>
+
+
+
+{
+subtitle && (
+
+<Text style={styles.subtitle}>
+
+{subtitle}
+
+</Text>
+
+)
+
+}
+
+
+
+</View>
+
+
+</TouchableOpacity>
+
+
+);
 
 };
+
 
 
 export default StatCard;
@@ -94,86 +135,142 @@ export default StatCard;
 
 const styles = StyleSheet.create({
 
-  card:{
-
-    flex:1,
-
-    backgroundColor:colors.card,
-
-    borderRadius:radius.lg,
-
-    borderWidth:1,
-
-    borderColor:'rgba(255,255,255,0.08)',
-
-    padding:spacing.lg,
-
-    minHeight:130,
-
-    ...shadows.light,
-
-  },
 
 
-  top:{
-
-    flexDirection:'row',
-
-    alignItems:'center',
-
-  },
+wrapper:{
 
 
-  icon:{
-
-    width:42,
-
-    height:42,
-
-    borderRadius:radius.md,
-
-    backgroundColor:'rgba(91,140,255,0.15)',
-
-    justifyContent:'center',
-
-    alignItems:'center',
-
-    marginRight:spacing.sm,
-
-  },
+flex:1,
 
 
-  title:{
-
-    ...typography.bodySmall,
-
-    color:colors.textSecondary,
-
-  },
+},
 
 
-  value:{
-
-    marginTop:spacing.md,
-
-    fontSize:30,
-
-    fontWeight:'700',
-
-    color:colors.textPrimary,
-
-  },
 
 
-  subtitle:{
+card:{
 
-    marginTop:spacing.xs,
 
-    ...typography.bodySmall,
+backgroundColor:'rgba(20,20,30,0.78)',
 
-    color:colors.textSecondary,
 
-  },
+borderRadius:radius.xl,
+
+
+padding:spacing.lg,
+
+
+borderWidth:1,
+
+
+borderColor:'rgba(123,166,255,0.12)',
+
+
+shadowColor:'#5B8CFF',
+
+
+shadowOpacity:0.15,
+
+
+shadowRadius:18,
+
+
+elevation:8,
+
+
+
+minHeight:150,
+
+
+},
+
+
+
+
+iconBox:{
+
+
+width:42,
+
+
+height:42,
+
+
+borderRadius:15,
+
+
+backgroundColor:'rgba(91,140,255,0.15)',
+
+
+alignItems:'center',
+
+
+justifyContent:'center',
+
+
+marginBottom:spacing.md,
+
+
+},
+
+
+
+
+
+value:{
+
+
+fontSize:34,
+
+
+fontWeight:'800',
+
+
+letterSpacing:-1,
+
+
+color:colors.text.primary,
+
+
+},
+
+
+
+
+title:{
+
+
+marginTop:6,
+
+
+fontSize:15,
+
+
+fontWeight:'700',
+
+
+color:colors.text.primary,
+
+
+},
+
+
+
+
+subtitle:{
+
+
+marginTop:4,
+
+
+fontSize:12,
+
+
+color:colors.text.secondary,
+
+
+},
+
 
 
 });

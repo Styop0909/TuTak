@@ -1,316 +1,108 @@
 import React from 'react';
 
 import {
-  View,
-  Text,
-  StyleSheet,
   ScrollView,
+  StyleSheet,
+  View,
 } from 'react-native';
 
+import { colors, spacing } from '../../theme';
 
-import PremiumHeader from '@/components/PremiumHeader';
-import GlassCard from '@/components/GlassCard';
-import GradientButton from '@/components/GradientButton';
+import PremiumHeader from '../../components/PremiumHeader/PremiumHeader';
+import BonusCard from '../../components/BonusCard/BonusCard';
+import MenuCard from '../../components/MenuCard/MenuCard';
+import ProductCard from '../../components/ProductCard/ProductCard';
+import StatCard from '../../components/StatCard/StatCard';
+import SvgIcon from '../../assets/icons/SvgIcon';
 
-
-import {
-  colors,
-  spacing,
-  radius,
-} from '@/theme';
-
-
-
-export default function HomeScreen() {
-
+const HomeScreen = () => {
 
   return (
 
     <View style={styles.container}>
 
-
-      <PremiumHeader
-
-        title="TuTak"
-
-        subtitle="Premium Experience"
-
-      />
-
-
-
       <ScrollView
-
         showsVerticalScrollIndicator={false}
-
         contentContainerStyle={styles.content}
-
       >
 
 
+        <PremiumHeader/>
 
-        {/* Welcome Card */}
+<BonusCard
 
-        <GlassCard premium>
+value="1,250"
 
+icon={
+  <SvgIcon
+    name="gift"
+    size={22}
+    color="#FFFFFF"
+  />
+}
 
-          <Text style={styles.welcomeTitle}>
-
-            Welcome back 👋
-
-          </Text>
-
-
-
-          <Text style={styles.description}>
-
-            Manage your orders, bonuses and
-            charging stations in one place.
-
-          </Text>
-
-
-
-          <GradientButton
-
-            title="Explore TuTak"
-
-            onPress={() => {}}
-
-            style={styles.button}
-
-          />
-
-
-        </GlassCard>
-
-
-
-
-
-        {/* Stats */}
-
-        <View style={styles.row}>
-
-
-          <GlassCard style={styles.statCard}>
-
-
-            <Text style={styles.statNumber}>
-              250
-            </Text>
-
-
-            <Text style={styles.statLabel}>
-              Points
-            </Text>
-
-
-          </GlassCard>
-
-
-
-          <GlassCard style={styles.statCard}>
-
-
-            <Text style={styles.statNumber}>
-              12
-            </Text>
-
-
-            <Text style={styles.statLabel}>
-              Orders
-            </Text>
-
-
-          </GlassCard>
-
-
-
+/>
+        <View style={styles.section}>
+              <MenuCard
+              title="Charging Stations"
+              description="Find nearest charging stations"
+              icon="map"
+              />
+              <MenuCard
+              title="Building Materials"
+              description="Premium construction products"
+              icon="cart"
+              />
         </View>
-
-
-
-
-
-        {/* Premium Feature */}
-
-        <GlassCard>
-
-
-          <Text style={styles.cardTitle}>
-
-            Premium Features
-
-          </Text>
-
-
-
-          <Text style={styles.description}>
-
-            Enjoy exclusive bonuses,
-            discounts and faster services.
-
-          </Text>
-
-
-        </GlassCard>
-
-
-
-
+        <View style={styles.section}>
+          <ProductCard
+            title="Cement 50kg"
+            description="Premium construction material"
+            price="2500 ֏"
+          />
+        </View>
+        <View style={styles.statsRow}>
+          <StatCard
+            title="Total Orders"
+            value="24"
+            subtitle="Completed orders"
+          />
+        </View>
       </ScrollView>
-
-
-
     </View>
 
   );
+};
 
-}
 
+export default HomeScreen;
 
 
 
 const styles = StyleSheet.create({
 
-
-  container: {
-
-    flex: 1,
-
-    backgroundColor:
-      colors.background.primary,
-
+  container:{
+    flex:1,
+    backgroundColor:colors.background,
   },
 
 
-
-  content: {
-
-    padding:
-      spacing.lg,
-
-    gap:
-      spacing.lg,
-
+  content:{
+    paddingHorizontal:spacing.lg,
+    paddingBottom:120,
   },
 
 
-
-  welcomeTitle: {
-
-    color:
-      colors.text.primary,
-
-
-    fontSize:
-      28,
-
-
-    fontWeight:
-      '700',
-
+  section:{
+    marginTop:spacing.lg,
+    gap:spacing.md,
   },
 
 
-
-  description: {
-
-    color:
-      colors.text.secondary,
-
-
-    fontSize:
-      16,
-
-
-    lineHeight:
-      24,
-
-
-    marginTop:
-      spacing.sm,
-
-  },
-
-
-
-  button: {
-
-    marginTop:
-      spacing.lg,
-
-  },
-
-
-
-  row: {
-
-    flexDirection:
-      'row',
-
-
-    gap:
-      spacing.md,
-
-  },
-
-
-
-  statCard: {
-
-    flex: 1,
-
-  },
-
-
-
-  statNumber: {
-
-    color:
-      colors.text.primary,
-
-
-    fontSize:
-      30,
-
-
-    fontWeight:
-      '700',
-
-  },
-
-
-
-  statLabel: {
-
-    color:
-      colors.text.secondary,
-
-
-    marginTop:
-      spacing.xs,
-
-
-  },
-
-
-
-  cardTitle: {
-
-    color:
-      colors.text.primary,
-
-
-    fontSize:
-      20,
-
-
-    fontWeight:
-      '700',
-
-  },
+statsRow:{
+  flexDirection:'row',
+  gap:spacing.md,
+},
 
 
 });

@@ -3,107 +3,201 @@ import React from 'react';
 import {
   View,
   Text,
-  Image,
   StyleSheet,
   TouchableOpacity,
+  Image,
 } from 'react-native';
+
 
 import {
   colors,
   spacing,
   radius,
-  typography,
-  shadows,
 } from '../../theme';
+
+
+import SvgIcon from '../../assets/icons/SvgIcon';
+
 
 
 interface ProductCardProps {
 
-  title: string;
+  title:string;
 
-  price: string;
+  price:string;
 
-  image?: string;
+  description?:string;
 
-  description?: string;
+  image?:string;
 
-  onPress?: () => void;
+  onPress?:()=>void;
 
 }
 
 
 
-const ProductCard: React.FC<ProductCardProps> = ({
+
+const ProductCard = ({
   title,
   price,
-  image,
   description,
+  image,
   onPress,
-}) => {
+
+}:ProductCardProps)=>{
 
 
-  return (
+return (
 
-    <TouchableOpacity
-      activeOpacity={0.85}
-      onPress={onPress}
-      style={styles.container}
-    >
+<TouchableOpacity
 
+activeOpacity={0.85}
 
-      <View style={styles.card}>
+onPress={onPress}
 
+style={styles.wrapper}
 
-        {
-          image && (
-
-            <Image
-              source={{uri:image}}
-              style={styles.image}
-            />
-
-          )
-        }
+>
 
 
-
-        <View style={styles.content}>
-
-
-          <Text style={styles.title}>
-            {title}
-          </Text>
+<View style={styles.card}>
 
 
-
-          {
-            description && (
-
-              <Text style={styles.description}>
-                {description}
-              </Text>
-
-            )
-          }
+<View style={styles.imageContainer}>
 
 
+{
+image ? (
 
-          <Text style={styles.price}>
-            {price}
-          </Text>
+<Image
+
+source={{
+ uri:image
+}}
+
+style={styles.image}
+
+/>
+
+)
+
+:
+
+(
+
+<View style={styles.placeholder}>
 
 
-        </View>
+<SvgIcon
+
+name="cart"
+
+size={34}
+
+color="#7BA6FF"
+
+/>
 
 
-      </View>
+</View>
+
+)
+
+}
 
 
-    </TouchableOpacity>
 
-  );
+<View style={styles.badge}>
+
+
+<Text style={styles.badgeText}>
+
+Premium
+
+</Text>
+
+
+</View>
+
+
+</View>
+
+
+
+
+
+<View style={styles.content}>
+
+
+<Text style={styles.title}>
+
+{title}
+
+</Text>
+
+
+
+{
+description && (
+
+<Text style={styles.description}>
+
+{description}
+
+</Text>
+
+)
+
+}
+
+
+
+
+<View style={styles.bottom}>
+
+
+<Text style={styles.price}>
+
+{price}
+
+</Text>
+
+
+
+<View style={styles.addButton}>
+
+
+<SvgIcon
+
+name="cart"
+
+size={18}
+
+color="#FFFFFF"
+
+/>
+
+
+</View>
+
+
+
+</View>
+
+
+
+</View>
+
+
+</View>
+
+
+</TouchableOpacity>
+
+);
 
 };
+
 
 
 export default ProductCard;
@@ -112,75 +206,245 @@ export default ProductCard;
 
 const styles = StyleSheet.create({
 
-  container:{
-    marginBottom:spacing.md,
-  },
+
+wrapper:{
+
+marginBottom:spacing.lg,
+
+},
 
 
-  card:{
 
-    backgroundColor:colors.card,
-
-    borderRadius:radius.lg,
-
-    borderWidth:1,
-
-    borderColor:'rgba(255,255,255,0.08)',
-
-    overflow:'hidden',
-
-    ...shadows.light,
-
-  },
+card:{
 
 
-  image:{
-
-    width:'100%',
-
-    height:180,
-
-  },
+backgroundColor:'rgba(20,20,30,0.78)',
 
 
-  content:{
-
-    padding:spacing.lg,
-
-  },
+borderRadius:radius.xl,
 
 
-  title:{
-
-    ...typography.subtitle,
-
-    color:colors.textPrimary,
-
-  },
+borderWidth:1,
 
 
-  description:{
-
-    marginTop:spacing.sm,
-
-    ...typography.bodySmall,
-
-    color:colors.textSecondary,
-
-  },
+borderColor:'rgba(123,166,255,0.12)',
 
 
-  price:{
+overflow:'hidden',
 
-    marginTop:spacing.md,
 
-    fontSize:22,
+shadowColor:'#5B8CFF',
 
-    fontWeight:'700',
+shadowOpacity:0.15,
 
-    color:colors.primary,
+shadowRadius:20,
 
-  },
+elevation:8,
+
+
+},
+
+
+
+
+imageContainer:{
+
+
+height:170,
+
+
+backgroundColor:'rgba(255,255,255,0.03)',
+
+
+position:'relative',
+
+
+},
+
+
+
+image:{
+
+
+width:'100%',
+
+height:'100%',
+
+
+},
+
+
+
+placeholder:{
+
+
+flex:1,
+
+
+alignItems:'center',
+
+
+justifyContent:'center',
+
+
+},
+
+
+
+badge:{
+
+
+position:'absolute',
+
+
+top:12,
+
+
+left:12,
+
+
+paddingHorizontal:12,
+
+
+paddingVertical:6,
+
+
+borderRadius:20,
+
+
+backgroundColor:'rgba(91,140,255,0.18)',
+
+
+borderWidth:1,
+
+
+borderColor:'rgba(123,166,255,0.3)',
+
+
+},
+
+
+
+badgeText:{
+
+
+fontSize:12,
+
+
+fontWeight:'700',
+
+
+color:'#7BA6FF',
+
+
+},
+
+
+
+
+content:{
+
+
+padding:spacing.lg,
+
+
+},
+
+
+
+title:{
+
+
+fontSize:18,
+
+
+fontWeight:'700',
+
+
+color:colors.text.primary,
+
+
+},
+
+
+
+
+description:{
+
+
+marginTop:6,
+
+
+fontSize:13,
+
+
+color:colors.text.secondary,
+
+
+},
+
+
+
+
+bottom:{
+
+
+marginTop:spacing.lg,
+
+
+flexDirection:'row',
+
+
+alignItems:'center',
+
+
+justifyContent:'space-between',
+
+
+},
+
+
+
+
+price:{
+
+
+fontSize:22,
+
+
+fontWeight:'800',
+
+
+color:'#7BA6FF',
+
+
+},
+
+
+
+
+addButton:{
+
+
+width:40,
+
+
+height:40,
+
+
+borderRadius:20,
+
+
+backgroundColor:'#5B8CFF',
+
+
+alignItems:'center',
+
+
+justifyContent:'center',
+
+
+},
 
 
 });
